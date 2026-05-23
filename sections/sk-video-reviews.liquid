@@ -1,0 +1,494 @@
+{% schema %}
+{
+  "name": "SK Premium Video Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Real Women. Real Style."
+    },
+    {
+      "type": "text",
+      "id": "section_subtitle",
+      "label": "Subtitle",
+      "default": "Watch how our collection moves with you"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SK Premium Video Slider"
+    }
+  ]
+}
+{% endschema %}
+
+<!-- FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<section class="skv-section" id="skvSection">
+
+  <!-- HEADER -->
+  <div class="skv-header">
+    <div class="skv-header-line"></div>
+    <div class="skv-header-text">
+      
+      <h2 class="skv-title">{{ section.settings.section_title }}</h2>
+      <p class="skv-sub">{{ section.settings.section_subtitle }}</p>
+    </div>
+    <div class="skv-header-line"></div>
+  </div>
+
+  <!-- SLIDER -->
+  <div class="skv-outer">
+    <button class="skv-nav skv-prev" aria-label="Previous">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+
+    <div class="skv-track" id="skvTrack">
+
+{% assign skv_reviews =
+"Anitha|Loved this ❤️|Chanderi Silk|https://cdn.shopify.com/videos/c/o/v/8fd437fbff2b4c24a22629c035e72db4.mp4||
+Priya|Super quality 🌸|Anarkali Set|https://cdn.shopify.com/videos/c/o/v/eadb4bcf916b41b0a7a159ca49743d9a.mp4||
+Meena|Worth it 😍|Net Saree|https://cdn.shopify.com/videos/c/o/v/edefaeb4e4984297a23808b86699cec3.mp4||
+Divya|Perfect fitting ✨|Churidar Set|https://cdn.shopify.com/videos/c/o/v/edefaeb4e4984297a23808b86699cec3.mp4||
+Kavya|Nice collection 💫|Lehenga Set|https://cdn.shopify.com/videos/c/o/v/edefaeb4e4984297a23808b86699cec3.mp4"
+| split: "||" %}
+
+{% for skv_review in skv_reviews %}
+  {% assign skv_r = skv_review | split: "|" %}
+  <div class="skv-card" data-index="{{ forloop.index0 }}">
+
+    <div class="skv-video-wrap">
+
+      <!-- GRADIENT OVERLAY -->
+      <div class="skv-overlay"></div>
+
+      <!-- PROGRESS BAR -->
+      <div class="skv-progress"><span class="skv-bar"></span></div>
+
+      <!-- VIDEO -->
+      <video
+        src="{{ skv_r[3] }}"
+        muted
+        playsinline
+        preload="metadata"
+        class="skv-video">
+      </video>
+
+      <!-- BADGE -->
+      <div class="skv-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Verified
+      </div>
+
+      <!-- CENTER BIG PLAY (shown when paused) -->
+      <div class="skv-center-play">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+
+      <!-- CONTROLS (top-left, shown when playing) -->
+      <div class="skv-controls">
+        <button class="skv-play-btn" aria-label="Play/Pause">
+          <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button class="skv-sound-btn" aria-label="Toggle Sound">
+          <svg class="icon-mute" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <svg class="icon-sound" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+      </div>
+
+      <!-- INFO OVERLAY -->
+      <div class="skv-info">
+        <div class="skv-info-tag">{{ skv_r[2] }}</div>
+        <div class="skv-info-bottom">
+          <div class="skv-avatar">{{ skv_r[0] | slice: 0 }}</div>
+          <div>
+            <div class="skv-name">{{ skv_r[0] }}</div>
+            <div class="skv-quote">"{{ skv_r[1] }}"</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+{% endfor %}
+
+    </div>
+
+    <button class="skv-nav skv-next" aria-label="Next">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <!-- DOTS -->
+  <div class="skv-dots" id="skvDots"></div>
+
+</section>
+
+<style>
+.skv-section * { box-sizing: border-box; margin: 0; padding: 0; }
+
+.skv-section {
+  padding: 70px 20px 60px;
+
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+}
+
+/* HEADER */
+.skv-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 1320px;
+  margin: 0 auto 48px;
+}
+.skv-header-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(100, 149, 212, 0.4), transparent);
+}
+.skv-header-text { text-align: center; flex-shrink: 0; }
+.skv-label {
+  display: block;
+  letter-spacing: 0.22em;
+  font-size: 10px;
+  color:rgb(100, 126, 212);
+  font-weight: 400;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.skv-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 300;
+  color: #f5f0e8;
+  line-height: 1.1;
+}
+.skv-sub {
+  font-size: 13px;
+  color: rgba(245,240,232,0.45);
+  font-weight: 300;
+  margin-top: 8px;
+  letter-spacing: 0.03em;
+}
+
+/* OUTER */
+.skv-outer {
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* TRACK */
+.skv-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px 4px 20px;
+  cursor: grab;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.skv-track::-webkit-scrollbar { display: none; }
+.skv-track:active { cursor: grabbing; }
+
+/* CARD */
+.skv-card {
+  flex-shrink: 0;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #111;
+  transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.4s ease;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  cursor: pointer;
+}
+.skv-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 0 1px rgba(212,175,100,0.2);
+}
+
+@media (max-width: 599px)                        { .skv-card { width: 85vw; } }
+@media (min-width: 600px) and (max-width: 899px) { .skv-card { width: calc(46% - 7px); } }
+@media (min-width: 900px) and (max-width: 1199px){ .skv-card { width: calc(32% - 9px); } }
+@media (min-width: 1200px)                       { .skv-card { width: calc(25% - 10.5px); } }
+
+/* VIDEO WRAP */
+.skv-video-wrap { position: relative; height: 460px; }
+.skv-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* OVERLAY */
+.skv-overlay {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 35%,
+    rgba(0,0,0,0) 50%, rgba(0,0,0,0.75) 80%, rgba(0,0,0,0.95) 100%);
+}
+
+/* PROGRESS */
+.skv-progress {
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: rgba(255,255,255,0.1); z-index: 4;
+}
+.skv-bar {
+  display: block; height: 100%; width: 0%;
+  background: linear-gradient(90deg, #1b376b, #445e8f);
+  transition: width 0.1s linear;
+  border-radius: 0 2px 2px 0;
+}
+
+/* BADGE */
+.skv-badge {
+  position: absolute; top: 14px; right: 14px; z-index: 3;
+  background: rgba(212,175,100,0.15);
+  border: 1px solid rgba(212,175,100,0.5);
+  color: #1b376b; font-size: 9px; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 4px 9px; border-radius: 20px;
+  display: flex; align-items: center; gap: 5px;
+  backdrop-filter: blur(8px); font-family: 'DM Sans', sans-serif;
+}
+
+/* CENTER BIG PLAY — visible when paused */
+.skv-center-play {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.3);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none; /* card click handles it */
+}
+.skv-card.playing .skv-center-play {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.85);
+}
+
+/* CONTROLS (top-left) — visible only while playing */
+.skv-controls {
+  position: absolute; top: 14px; left: 14px; z-index: 3;
+  display: flex; gap: 8px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.skv-card.playing .skv-controls {
+  opacity: 1;
+  pointer-events: auto;
+}
+.skv-play-btn, .skv-sound-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(0,0,0,0.55); color: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.skv-play-btn:hover, .skv-sound-btn:hover {
+  background: rgba(212,175,100,0.25);
+  border-color: rgba(212,175,100,0.6);
+  transform: scale(1.08);
+}
+
+/* INFO */
+.skv-info {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+  padding: 18px 16px;
+}
+.skv-info-tag {
+  display: inline-block; font-size: 9px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: #1b376b;
+  border: 1px solid rgba(212,175,100,0.4);
+  padding: 3px 9px; border-radius: 20px; margin-bottom: 12px;
+  font-family: 'DM Sans', sans-serif;
+}
+.skv-info-bottom { display: flex; align-items: center; gap: 10px; }
+.skv-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #1b376b;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'DM Sans', sans-serif;
+}
+.skv-name { font-size: 13px; font-weight: 500; color: #f5f0e8; letter-spacing: 0.02em; }
+.skv-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 13px;
+  color: rgba(245,240,232,0.6); margin-top: 1px;
+}
+
+/* NAV */
+.skv-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  z-index: 10; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(212,175,100,0.35);
+  background: rgba(10,10,10,0.8); color: #1b376b; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(12px);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+.skv-nav:hover {
+  background: rgba(212,175,100,0.15);
+  border-color: rgba(212,175,100,0.7);
+  transform: translateY(-50%) scale(1.08);
+}
+.skv-prev { left: -18px; }
+.skv-next { right: -18px; }
+@media (max-width: 599px) { .skv-prev { left: 2px; } .skv-next { right: 2px; } }
+
+/* DOTS */
+.skv-dots { display: flex; justify-content: center; gap: 7px; margin-top: 28px; }
+.skv-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); cursor: pointer;
+  transition: background 0.3s, transform 0.3s; border: none;
+}
+.skv-dot.active { background: #1b376b; transform: scale(1.3); }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const track  = document.getElementById("skvTrack");
+  const next   = document.querySelector(".skv-next");
+  const prev   = document.querySelector(".skv-prev");
+  const dotsEl = document.getElementById("skvDots");
+  const cards  = document.querySelectorAll(".skv-card");
+  const allVideos = document.querySelectorAll(".skv-video");
+
+  /* ─── GLOBAL: stop every other video, reset their UI ─── */
+  function stopAllExcept(keepVideo) {
+    cards.forEach(card => {
+      const v = card.querySelector(".skv-video");
+      if (v !== keepVideo) {
+        v.pause();
+        v.currentTime = 0;
+        setCardState(card, false);
+      }
+    });
+  }
+
+  /* ─── Update card visual state ─── */
+  function setCardState(card, playing) {
+    const playBtn   = card.querySelector(".skv-play-btn");
+    const iconPlay  = playBtn.querySelector(".icon-play");
+    const iconPause = playBtn.querySelector(".icon-pause");
+    iconPlay.style.display  = playing ? "none"  : "block";
+    iconPause.style.display = playing ? "block" : "none";
+    card.classList.toggle("playing", playing);
+  }
+
+  /* ─── Per-card wiring ─── */
+  cards.forEach(card => {
+    const video    = card.querySelector(".skv-video");
+    const playBtn  = card.querySelector(".skv-play-btn");
+    const soundBtn = card.querySelector(".skv-sound-btn");
+    const bar      = card.querySelector(".skv-bar");
+    const iconMute  = soundBtn.querySelector(".icon-mute");
+    const iconSound = soundBtn.querySelector(".icon-sound");
+
+    /* CARD CLICK → play/pause this card */
+    card.addEventListener("click", function (e) {
+      /* If click was on sound button, don't toggle play */
+      if (soundBtn.contains(e.target)) return;
+
+      if (video.paused) {
+        stopAllExcept(video);   /* pause all others first */
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+
+    /* PLAY BUTTON (inside controls) → same toggle */
+    playBtn.addEventListener("click", function (e) {
+      e.stopPropagation(); /* prevent double-fire from card click */
+      if (video.paused) {
+        stopAllExcept(video);
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+
+    /* SOUND BUTTON */
+    soundBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      video.muted = !video.muted;
+      iconMute.style.display  = video.muted  ? "block" : "none";
+      iconSound.style.display = !video.muted ? "block" : "none";
+    });
+
+    /* Sync UI with native play/pause events */
+    video.addEventListener("play",  () => setCardState(card, true));
+    video.addEventListener("pause", () => setCardState(card, false));
+
+    /* Progress bar */
+    video.addEventListener("timeupdate", () => {
+      if (video.duration) {
+        bar.style.width = (video.currentTime / video.duration * 100) + "%";
+      }
+    });
+
+    /* Reset bar when video ends (no loop) */
+    video.addEventListener("ended", () => {
+      bar.style.width = "0%";
+      setCardState(card, false);
+    });
+  });
+
+  /* ─── DOTS ─── */
+  cards.forEach((_, i) => {
+    const d = document.createElement("button");
+    d.className = "skv-dot" + (i === 0 ? " active" : "");
+    d.setAttribute("aria-label", "Go to slide " + (i + 1));
+    d.onclick = () => scrollToCard(i);
+    dotsEl.appendChild(d);
+  });
+
+  function cardWidth() { return cards[0] ? cards[0].offsetWidth : 280; }
+  function scrollToCard(i) { track.scrollTo({ left: i * (cardWidth() + 14), behavior: "smooth" }); }
+
+  function updateDots() {
+    const dotEls = dotsEl.querySelectorAll(".skv-dot");
+    const idx = Math.round(track.scrollLeft / (cardWidth() + 14));
+    dotEls.forEach((d, i) => d.classList.toggle("active", i === idx));
+  }
+  track.addEventListener("scroll", updateDots);
+
+  /* ─── NAV ─── */
+  next.onclick = () => track.scrollBy({ left: cardWidth() + 14, behavior: "smooth" });
+  prev.onclick = () => track.scrollBy({ left: -(cardWidth() + 14), behavior: "smooth" });
+
+  /* ─── DRAG SCROLL ─── */
+  let isDragging = false, startX, scrollStart;
+  track.addEventListener("mousedown", e => {
+    isDragging = true; startX = e.pageX; scrollStart = track.scrollLeft;
+    track.style.userSelect = "none";
+  });
+  window.addEventListener("mousemove", e => {
+    if (!isDragging) return;
+    track.scrollLeft = scrollStart - (e.pageX - startX);
+  });
+  window.addEventListener("mouseup", () => { isDragging = false; track.style.userSelect = ""; });
+
+});
+</script>
